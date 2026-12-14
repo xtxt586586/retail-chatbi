@@ -14,9 +14,26 @@
 
 ## 界面演示与截图
 
-截图和演示材料预留在 `docs/images/`。可在公开仓库发布前补充登录页、经营大盘、Copilot 审计轨迹、数仓目录与知识发布界面的截图或 GIF。
+以下截图来自本地演示工作台，数据为项目模拟经营数据。
 
-<!-- 示例：![经营分析工作台](docs/images/copilot-workspace.png) -->
+<table>
+  <tr>
+    <td width="50%"><a href="docs/images/login.png"><img src="docs/images/login.png" alt="平台登录页，展示核心经营口径与安全特性" width="100%"></a></td>
+    <td width="50%"><a href="docs/images/dashboard.png"><img src="docs/images/dashboard.png" alt="经营概览大盘，展示核心 KPI 与经营趋势" width="100%"></a></td>
+  </tr>
+  <tr>
+    <td align="center"><strong>登录工作台</strong></td>
+    <td align="center"><strong>经营概览大盘</strong></td>
+  </tr>
+  <tr>
+    <td width="50%"><a href="docs/images/copilot-audit.png"><img src="docs/images/copilot-audit.png" alt="Copilot 问数结果、执行轨迹与 SQL 安全审计" width="100%"></a></td>
+    <td width="50%"><a href="docs/images/catalog-retrieval.png"><img src="docs/images/catalog-retrieval.png" alt="数仓资产与 Milvus、Elasticsearch、RRF 混合检索结果" width="100%"></a></td>
+  </tr>
+  <tr>
+    <td align="center"><strong>Copilot 执行轨迹与 SQL 审计</strong></td>
+    <td align="center"><strong>数仓资产与混合检索调试器</strong></td>
+  </tr>
+</table>
 
 ## 系统架构
 

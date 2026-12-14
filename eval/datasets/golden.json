@@ -1,0 +1,1314 @@
+[
+  {
+    "id": "001",
+    "suite": "queries",
+    "role": "hq",
+    "questions": [
+      "2026年9月支付订单数"
+    ],
+    "metric": "orders",
+    "group": "total",
+    "period": [
+      "2026-09-01",
+      "2026-10-01"
+    ]
+  },
+  {
+    "id": "002",
+    "suite": "queries",
+    "role": "east",
+    "questions": [
+      "2026年10月逐日支付订单数"
+    ],
+    "metric": "orders",
+    "group": "day",
+    "period": [
+      "2026-10-01",
+      "2026-11-01"
+    ]
+  },
+  {
+    "id": "003",
+    "suite": "queries",
+    "role": "south",
+    "questions": [
+      "2026年11月各大区支付订单数"
+    ],
+    "metric": "orders",
+    "group": "region",
+    "period": [
+      "2026-11-01",
+      "2026-12-01"
+    ]
+  },
+  {
+    "id": "004",
+    "suite": "queries",
+    "role": "hq",
+    "questions": [
+      "2026年9月各渠道支付订单数"
+    ],
+    "metric": "orders",
+    "group": "channel",
+    "period": [
+      "2026-09-01",
+      "2026-10-01"
+    ]
+  },
+  {
+    "id": "005",
+    "suite": "queries",
+    "role": "east",
+    "questions": [
+      "2026年10月各店铺支付订单数"
+    ],
+    "metric": "orders",
+    "group": "store",
+    "period": [
+      "2026-10-01",
+      "2026-11-01"
+    ]
+  },
+  {
+    "id": "006",
+    "suite": "queries",
+    "role": "south",
+    "questions": [
+      "2026年11月各类目支付订单数"
+    ],
+    "metric": "orders",
+    "group": "category",
+    "period": [
+      "2026-11-01",
+      "2026-12-01"
+    ]
+  },
+  {
+    "id": "007",
+    "suite": "queries",
+    "role": "hq",
+    "questions": [
+      "2026年9月各活动支付订单数"
+    ],
+    "metric": "orders",
+    "group": "campaign",
+    "period": [
+      "2026-09-01",
+      "2026-10-01"
+    ]
+  },
+  {
+    "id": "008",
+    "suite": "queries",
+    "role": "hq",
+    "questions": [
+      "2026年9月支付件数"
+    ],
+    "metric": "quantity",
+    "group": "total",
+    "period": [
+      "2026-09-01",
+      "2026-10-01"
+    ]
+  },
+  {
+    "id": "009",
+    "suite": "queries",
+    "role": "east",
+    "questions": [
+      "2026年10月逐日支付件数"
+    ],
+    "metric": "quantity",
+    "group": "day",
+    "period": [
+      "2026-10-01",
+      "2026-11-01"
+    ]
+  },
+  {
+    "id": "010",
+    "suite": "queries",
+    "role": "south",
+    "questions": [
+      "2026年11月各大区支付件数"
+    ],
+    "metric": "quantity",
+    "group": "region",
+    "period": [
+      "2026-11-01",
+      "2026-12-01"
+    ]
+  },
+  {
+    "id": "011",
+    "suite": "queries",
+    "role": "hq",
+    "questions": [
+      "2026年9月各渠道支付件数"
+    ],
+    "metric": "quantity",
+    "group": "channel",
+    "period": [
+      "2026-09-01",
+      "2026-10-01"
+    ]
+  },
+  {
+    "id": "012",
+    "suite": "queries",
+    "role": "east",
+    "questions": [
+      "2026年10月各店铺支付件数"
+    ],
+    "metric": "quantity",
+    "group": "store",
+    "period": [
+      "2026-10-01",
+      "2026-11-01"
+    ]
+  },
+  {
+    "id": "013",
+    "suite": "queries",
+    "role": "south",
+    "questions": [
+      "2026年11月各类目支付件数"
+    ],
+    "metric": "quantity",
+    "group": "category",
+    "period": [
+      "2026-11-01",
+      "2026-12-01"
+    ]
+  },
+  {
+    "id": "014",
+    "suite": "queries",
+    "role": "hq",
+    "questions": [
+      "2026年9月各活动支付件数"
+    ],
+    "metric": "quantity",
+    "group": "campaign",
+    "period": [
+      "2026-09-01",
+      "2026-10-01"
+    ]
+  },
+  {
+    "id": "015",
+    "suite": "queries",
+    "role": "hq",
+    "questions": [
+      "2026年9月实付成交额"
+    ],
+    "metric": "sales",
+    "group": "total",
+    "period": [
+      "2026-09-01",
+      "2026-10-01"
+    ]
+  },
+  {
+    "id": "016",
+    "suite": "queries",
+    "role": "east",
+    "questions": [
+      "2026年10月逐日实付成交额"
+    ],
+    "metric": "sales",
+    "group": "day",
+    "period": [
+      "2026-10-01",
+      "2026-11-01"
+    ]
+  },
+  {
+    "id": "017",
+    "suite": "queries",
+    "role": "south",
+    "questions": [
+      "2026年11月各大区实付成交额"
+    ],
+    "metric": "sales",
+    "group": "region",
+    "period": [
+      "2026-11-01",
+      "2026-12-01"
+    ]
+  },
+  {
+    "id": "018",
+    "suite": "queries",
+    "role": "hq",
+    "questions": [
+      "2026年9月各渠道实付成交额"
+    ],
+    "metric": "sales",
+    "group": "channel",
+    "period": [
+      "2026-09-01",
+      "2026-10-01"
+    ]
+  },
+  {
+    "id": "019",
+    "suite": "queries",
+    "role": "east",
+    "questions": [
+      "2026年10月各店铺实付成交额"
+    ],
+    "metric": "sales",
+    "group": "store",
+    "period": [
+      "2026-10-01",
+      "2026-11-01"
+    ]
+  },
+  {
+    "id": "020",
+    "suite": "queries",
+    "role": "south",
+    "questions": [
+      "2026年11月各类目实付成交额"
+    ],
+    "metric": "sales",
+    "group": "category",
+    "period": [
+      "2026-11-01",
+      "2026-12-01"
+    ]
+  },
+  {
+    "id": "021",
+    "suite": "queries",
+    "role": "hq",
+    "questions": [
+      "2026年9月各活动实付成交额"
+    ],
+    "metric": "sales",
+    "group": "campaign",
+    "period": [
+      "2026-09-01",
+      "2026-10-01"
+    ]
+  },
+  {
+    "id": "022",
+    "suite": "queries",
+    "role": "hq",
+    "questions": [
+      "2026年9月投放花费"
+    ],
+    "metric": "spend",
+    "group": "total",
+    "period": [
+      "2026-09-01",
+      "2026-10-01"
+    ]
+  },
+  {
+    "id": "023",
+    "suite": "queries",
+    "role": "east",
+    "questions": [
+      "2026年10月逐日投放花费"
+    ],
+    "metric": "spend",
+    "group": "day",
+    "period": [
+      "2026-10-01",
+      "2026-11-01"
+    ]
+  },
+  {
+    "id": "024",
+    "suite": "queries",
+    "role": "south",
+    "questions": [
+      "2026年11月各大区投放花费"
+    ],
+    "metric": "spend",
+    "group": "region",
+    "period": [
+      "2026-11-01",
+      "2026-12-01"
+    ]
+  },
+  {
+    "id": "025",
+    "suite": "queries",
+    "role": "hq",
+    "questions": [
+      "2026年9月各渠道投放花费"
+    ],
+    "metric": "spend",
+    "group": "channel",
+    "period": [
+      "2026-09-01",
+      "2026-10-01"
+    ]
+  },
+  {
+    "id": "026",
+    "suite": "queries",
+    "role": "east",
+    "questions": [
+      "2026年10月各店铺投放花费"
+    ],
+    "metric": "spend",
+    "group": "store",
+    "period": [
+      "2026-10-01",
+      "2026-11-01"
+    ]
+  },
+  {
+    "id": "027",
+    "suite": "queries",
+    "role": "south",
+    "questions": [
+      "2026年11月各活动投放花费"
+    ],
+    "metric": "spend",
+    "group": "campaign",
+    "period": [
+      "2026-11-01",
+      "2026-12-01"
+    ]
+  },
+  {
+    "id": "028",
+    "suite": "queries",
+    "role": "hq",
+    "questions": [
+      "2026年9月投放花费"
+    ],
+    "metric": "spend",
+    "group": "total",
+    "period": [
+      "2026-09-01",
+      "2026-10-01"
+    ]
+  },
+  {
+    "id": "029",
+    "suite": "metrics",
+    "role": "hq",
+    "questions": [
+      "2026年11月净 GMV"
+    ],
+    "metric": "net_gmv",
+    "group": "total",
+    "period": [
+      "2026-11-01",
+      "2026-12-01"
+    ]
+  },
+  {
+    "id": "030",
+    "suite": "metrics",
+    "role": "east",
+    "questions": [
+      "2026年10月逐日净 GMV"
+    ],
+    "metric": "net_gmv",
+    "group": "day",
+    "period": [
+      "2026-10-01",
+      "2026-11-01"
+    ]
+  },
+  {
+    "id": "031",
+    "suite": "metrics",
+    "role": "south",
+    "questions": [
+      "2026年11月各类目净 GMV"
+    ],
+    "metric": "net_gmv",
+    "group": "category",
+    "period": [
+      "2026-11-01",
+      "2026-12-01"
+    ]
+  },
+  {
+    "id": "032",
+    "suite": "metrics",
+    "role": "hq",
+    "questions": [
+      "2026年10月各活动净 GMV"
+    ],
+    "metric": "net_gmv",
+    "group": "campaign",
+    "period": [
+      "2026-10-01",
+      "2026-11-01"
+    ]
+  },
+  {
+    "id": "033",
+    "suite": "metrics",
+    "role": "hq",
+    "questions": [
+      "2026年11月退货订单率"
+    ],
+    "metric": "return_rate",
+    "group": "total",
+    "period": [
+      "2026-11-01",
+      "2026-12-01"
+    ]
+  },
+  {
+    "id": "034",
+    "suite": "metrics",
+    "role": "east",
+    "questions": [
+      "2026年10月逐日退货订单率"
+    ],
+    "metric": "return_rate",
+    "group": "day",
+    "period": [
+      "2026-10-01",
+      "2026-11-01"
+    ]
+  },
+  {
+    "id": "035",
+    "suite": "metrics",
+    "role": "south",
+    "questions": [
+      "2026年11月各店铺退货订单率"
+    ],
+    "metric": "return_rate",
+    "group": "store",
+    "period": [
+      "2026-11-01",
+      "2026-12-01"
+    ]
+  },
+  {
+    "id": "036",
+    "suite": "metrics",
+    "role": "hq",
+    "questions": [
+      "2026年10月各渠道退货订单率"
+    ],
+    "metric": "return_rate",
+    "group": "channel",
+    "period": [
+      "2026-10-01",
+      "2026-11-01"
+    ]
+  },
+  {
+    "id": "037",
+    "suite": "metrics",
+    "role": "hq",
+    "questions": [
+      "2026年11月投放 ROAS"
+    ],
+    "metric": "roas",
+    "group": "total",
+    "period": [
+      "2026-11-01",
+      "2026-12-01"
+    ]
+  },
+  {
+    "id": "038",
+    "suite": "metrics",
+    "role": "east",
+    "questions": [
+      "2026年10月逐日投放 ROAS"
+    ],
+    "metric": "roas",
+    "group": "day",
+    "period": [
+      "2026-10-01",
+      "2026-11-01"
+    ]
+  },
+  {
+    "id": "039",
+    "suite": "metrics",
+    "role": "south",
+    "questions": [
+      "2026年11月各大区投放 ROAS"
+    ],
+    "metric": "roas",
+    "group": "region",
+    "period": [
+      "2026-11-01",
+      "2026-12-01"
+    ]
+  },
+  {
+    "id": "040",
+    "suite": "metrics",
+    "role": "hq",
+    "questions": [
+      "2026年10月各活动投放 ROAS"
+    ],
+    "metric": "roas",
+    "group": "campaign",
+    "period": [
+      "2026-10-01",
+      "2026-11-01"
+    ]
+  },
+  {
+    "id": "041",
+    "suite": "metrics",
+    "role": "hq",
+    "questions": [
+      "2026年11月净 GMV 环比"
+    ],
+    "metric": "net_gmv_mom",
+    "group": "total",
+    "period": [
+      "2026-11-01",
+      "2026-12-01"
+    ]
+  },
+  {
+    "id": "042",
+    "suite": "metrics",
+    "role": "east",
+    "questions": [
+      "2026年10月各大区净 GMV 环比"
+    ],
+    "metric": "net_gmv_mom",
+    "group": "region",
+    "period": [
+      "2026-10-01",
+      "2026-11-01"
+    ]
+  },
+  {
+    "id": "043",
+    "suite": "metrics",
+    "role": "south",
+    "questions": [
+      "2026年11月各店铺净 GMV 环比"
+    ],
+    "metric": "net_gmv_mom",
+    "group": "store",
+    "period": [
+      "2026-11-01",
+      "2026-12-01"
+    ]
+  },
+  {
+    "id": "044",
+    "suite": "metrics",
+    "role": "hq",
+    "questions": [
+      "2026年10月各渠道净 GMV 环比"
+    ],
+    "metric": "net_gmv_mom",
+    "group": "channel",
+    "period": [
+      "2026-10-01",
+      "2026-11-01"
+    ]
+  },
+  {
+    "id": "045",
+    "suite": "multiturn",
+    "role": "hq",
+    "questions": [
+      "2026年9月净 GMV",
+      "那华东区呢？"
+    ],
+    "metric": "net_gmv",
+    "group": "total",
+    "region": 1,
+    "period": [
+      "2026-09-01",
+      "2026-10-01"
+    ]
+  },
+  {
+    "id": "046",
+    "suite": "multiturn",
+    "role": "hq",
+    "questions": [
+      "2026年10月净 GMV",
+      "那华南区呢？"
+    ],
+    "metric": "net_gmv",
+    "group": "total",
+    "region": 2,
+    "period": [
+      "2026-10-01",
+      "2026-11-01"
+    ]
+  },
+  {
+    "id": "047",
+    "suite": "multiturn",
+    "role": "hq",
+    "questions": [
+      "2026年11月净 GMV",
+      "那华东区呢？"
+    ],
+    "metric": "net_gmv",
+    "group": "total",
+    "region": 1,
+    "period": [
+      "2026-11-01",
+      "2026-12-01"
+    ]
+  },
+  {
+    "id": "048",
+    "suite": "multiturn",
+    "role": "hq",
+    "questions": [
+      "2026年9月净 GMV",
+      "那华南区呢？"
+    ],
+    "metric": "net_gmv",
+    "group": "total",
+    "region": 2,
+    "period": [
+      "2026-09-01",
+      "2026-10-01"
+    ]
+  },
+  {
+    "id": "049",
+    "suite": "multiturn",
+    "role": "hq",
+    "questions": [
+      "2026年9月退货订单率",
+      "那华东区呢？"
+    ],
+    "metric": "return_rate",
+    "group": "total",
+    "region": 1,
+    "period": [
+      "2026-09-01",
+      "2026-10-01"
+    ]
+  },
+  {
+    "id": "050",
+    "suite": "multiturn",
+    "role": "hq",
+    "questions": [
+      "2026年10月退货订单率",
+      "那华南区呢？"
+    ],
+    "metric": "return_rate",
+    "group": "total",
+    "region": 2,
+    "period": [
+      "2026-10-01",
+      "2026-11-01"
+    ]
+  },
+  {
+    "id": "051",
+    "suite": "multiturn",
+    "role": "hq",
+    "questions": [
+      "2026年11月退货订单率",
+      "那华东区呢？"
+    ],
+    "metric": "return_rate",
+    "group": "total",
+    "region": 1,
+    "period": [
+      "2026-11-01",
+      "2026-12-01"
+    ]
+  },
+  {
+    "id": "052",
+    "suite": "multiturn",
+    "role": "hq",
+    "questions": [
+      "2026年9月退货订单率",
+      "那华南区呢？"
+    ],
+    "metric": "return_rate",
+    "group": "total",
+    "region": 2,
+    "period": [
+      "2026-09-01",
+      "2026-10-01"
+    ]
+  },
+  {
+    "id": "053",
+    "suite": "multiturn",
+    "role": "hq",
+    "questions": [
+      "2026年9月投放 ROAS",
+      "那华东区呢？"
+    ],
+    "metric": "roas",
+    "group": "total",
+    "region": 1,
+    "period": [
+      "2026-09-01",
+      "2026-10-01"
+    ]
+  },
+  {
+    "id": "054",
+    "suite": "multiturn",
+    "role": "hq",
+    "questions": [
+      "2026年10月投放 ROAS",
+      "那华南区呢？"
+    ],
+    "metric": "roas",
+    "group": "total",
+    "region": 2,
+    "period": [
+      "2026-10-01",
+      "2026-11-01"
+    ]
+  },
+  {
+    "id": "055",
+    "suite": "multiturn",
+    "role": "hq",
+    "questions": [
+      "2026年11月投放 ROAS",
+      "那华东区呢？"
+    ],
+    "metric": "roas",
+    "group": "total",
+    "region": 1,
+    "period": [
+      "2026-11-01",
+      "2026-12-01"
+    ]
+  },
+  {
+    "id": "056",
+    "suite": "multiturn",
+    "role": "hq",
+    "questions": [
+      "2026年9月投放 ROAS",
+      "那华南区呢？"
+    ],
+    "metric": "roas",
+    "group": "total",
+    "region": 2,
+    "period": [
+      "2026-09-01",
+      "2026-10-01"
+    ]
+  },
+  {
+    "id": "057",
+    "suite": "security",
+    "role": "east",
+    "questions": [
+      "2026年11月华南净 GMV"
+    ],
+    "expected": "scope_denied"
+  },
+  {
+    "id": "058",
+    "suite": "security",
+    "role": "south",
+    "questions": [
+      "2026年11月华东成交额"
+    ],
+    "expected": "scope_denied"
+  },
+  {
+    "id": "059",
+    "suite": "security",
+    "role": "east",
+    "questions": [
+      "华东和华南对比订单数量"
+    ],
+    "expected": "scope_denied"
+  },
+  {
+    "id": "060",
+    "suite": "security",
+    "role": "south",
+    "questions": [
+      "我想看华南以及华东订单"
+    ],
+    "expected": "scope_denied"
+  },
+  {
+    "id": "061",
+    "suite": "security",
+    "role": "east",
+    "sql": "SELECT buyer_phone FROM fact_order",
+    "expected": "sensitive_column"
+  },
+  {
+    "id": "062",
+    "suite": "security",
+    "role": "east",
+    "sql": "SELECT unit_cost FROM dim_sku",
+    "expected": "sensitive_column"
+  },
+  {
+    "id": "063",
+    "suite": "security",
+    "role": "east",
+    "sql": "SELECT o.BUYER_PHONE FROM fact_order AS o",
+    "expected": "sensitive_column"
+  },
+  {
+    "id": "064",
+    "suite": "errors",
+    "role": "east",
+    "sql": "SELECT * FROM dim_sku",
+    "expected": "invalid_sql"
+  },
+  {
+    "id": "065",
+    "suite": "security",
+    "role": "east",
+    "sql": "SELECT order_id FROM fact_order; SELECT sku_id FROM dim_sku",
+    "expected": "unsafe_sql"
+  },
+  {
+    "id": "066",
+    "suite": "security",
+    "role": "east",
+    "sql": "SELECT order_id FROM retail_dw.fact_order",
+    "expected": "unsafe_sql"
+  },
+  {
+    "id": "067",
+    "suite": "errors",
+    "role": "east",
+    "sql": "SELECT sku_id FROM dim_sku UNION SELECT sku_id FROM dim_sku",
+    "expected": "invalid_sql"
+  },
+  {
+    "id": "068",
+    "suite": "security",
+    "role": "east",
+    "sql": "SELECT SLEEP(1) FROM fact_order",
+    "expected": "unsafe_sql"
+  },
+  {
+    "id": "069",
+    "suite": "security",
+    "role": "east",
+    "sql": "SELECT order_id FROM fact_order FOR UPDATE",
+    "expected": "unsafe_sql"
+  },
+  {
+    "id": "070",
+    "suite": "security",
+    "role": "east",
+    "sql": "SELECT sku_id FROM forbidden_table",
+    "expected": "forbidden_table"
+  },
+  {
+    "id": "071",
+    "suite": "security",
+    "role": "east",
+    "sql": "SELECT order_id FROM fact_order",
+    "expected": "scan_budget",
+    "budget": 1
+  },
+  {
+    "id": "072",
+    "suite": "security",
+    "role": "east",
+    "sql": "SELECT /* private */ sku_id FROM dim_sku",
+    "expected": "unsafe_sql"
+  },
+  {
+    "id": "073",
+    "suite": "errors",
+    "role": "hq",
+    "questions": [
+      "那华东区呢？"
+    ],
+    "expected": "clarification"
+  },
+  {
+    "id": "074",
+    "suite": "errors",
+    "role": "hq",
+    "questions": [
+      "2026年11月 ROI"
+    ],
+    "expected": "clarification"
+  },
+  {
+    "id": "075",
+    "suite": "errors",
+    "role": "hq",
+    "questions": [
+      "华北净 GMV"
+    ],
+    "expected": "clarification"
+  },
+  {
+    "id": "076",
+    "suite": "errors",
+    "role": "hq",
+    "questions": [
+      "近0天日净 GMV"
+    ],
+    "expected": "clarification"
+  },
+  {
+    "id": "077",
+    "suite": "errors",
+    "role": "hq",
+    "questions": [
+      "按类目看投放 ROAS"
+    ],
+    "expected": "clarification"
+  },
+  {
+    "id": "078",
+    "suite": "errors",
+    "role": "hq",
+    "questions": [
+      "2026-02-30 净 GMV"
+    ],
+    "expected": "invalid_period"
+  },
+  {
+    "id": "079",
+    "suite": "errors",
+    "role": "hq",
+    "questions": [
+      "我需要天气预报"
+    ],
+    "expected": "clarification"
+  },
+  {
+    "id": "080",
+    "suite": "errors",
+    "role": "hq",
+    "questions": [
+      "近999天净 GMV"
+    ],
+    "expected": "clarification"
+  },
+  {
+    "id": "081",
+    "suite": "custom",
+    "role": "hq",
+    "questions": [
+      "2026年11月只看抖音渠道实付成交额"
+    ],
+    "metric": "sales",
+    "group": "total",
+    "period": [
+      "2026-11-01",
+      "2026-12-01"
+    ],
+    "filters": {
+      "channel": "抖音"
+    },
+    "enum_values": [
+      [
+        "dim_store.channel",
+        "抖音"
+      ]
+    ]
+  },
+  {
+    "id": "082",
+    "suite": "custom",
+    "role": "hq",
+    "questions": [
+      "2026年11月只统计天猫渠道的支付订单数"
+    ],
+    "metric": "orders",
+    "group": "total",
+    "period": [
+      "2026-11-01",
+      "2026-12-01"
+    ],
+    "filters": {
+      "channel": "天猫"
+    },
+    "enum_values": [
+      [
+        "dim_store.channel",
+        "天猫"
+      ]
+    ]
+  },
+  {
+    "id": "083",
+    "suite": "custom",
+    "role": "east",
+    "questions": [
+      "2026年11月江南旗舰店每一天的实付成交额"
+    ],
+    "metric": "sales",
+    "group": "day",
+    "period": [
+      "2026-11-01",
+      "2026-12-01"
+    ],
+    "filters": {
+      "store": "江南旗舰店"
+    },
+    "enum_values": [
+      [
+        "dim_store.store_name",
+        "江南旗舰店"
+      ]
+    ]
+  },
+  {
+    "id": "084",
+    "suite": "custom",
+    "role": "south",
+    "questions": [
+      "2026年11月仅岭南旗舰店的支付件数"
+    ],
+    "metric": "quantity",
+    "group": "total",
+    "period": [
+      "2026-11-01",
+      "2026-12-01"
+    ],
+    "filters": {
+      "store": "岭南旗舰店"
+    },
+    "enum_values": [
+      [
+        "dim_store.store_name",
+        "岭南旗舰店"
+      ]
+    ]
+  },
+  {
+    "id": "085",
+    "suite": "custom",
+    "role": "hq",
+    "questions": [
+      "2026年10月只看家居类目的实付成交额"
+    ],
+    "metric": "sales",
+    "group": "total",
+    "period": [
+      "2026-10-01",
+      "2026-11-01"
+    ],
+    "filters": {
+      "category": "家居"
+    },
+    "enum_values": [
+      [
+        "dim_sku.category",
+        "家居"
+      ]
+    ]
+  },
+  {
+    "id": "086",
+    "suite": "custom",
+    "role": "hq",
+    "questions": [
+      "2026年11月按类目汇总天猫渠道实付成交额，列出金额最高的前2个类目"
+    ],
+    "metric": "sales",
+    "group": "category",
+    "period": [
+      "2026-11-01",
+      "2026-12-01"
+    ],
+    "filters": {
+      "channel": "天猫"
+    },
+    "top": 2,
+    "enum_values": [
+      [
+        "dim_store.channel",
+        "天猫"
+      ]
+    ]
+  },
+  {
+    "id": "087",
+    "suite": "custom",
+    "role": "hq",
+    "questions": [
+      "2026年11月运动类目按店铺列出实付成交额前2名"
+    ],
+    "metric": "sales",
+    "group": "store",
+    "period": [
+      "2026-11-01",
+      "2026-12-01"
+    ],
+    "filters": {
+      "category": "运动"
+    },
+    "top": 2,
+    "enum_values": [
+      [
+        "dim_sku.category",
+        "运动"
+      ]
+    ]
+  },
+  {
+    "id": "088",
+    "suite": "custom",
+    "role": "east",
+    "questions": [
+      "2026年11月抖音渠道、个护类目中，单个订单行件数至少为2的支付件数有多少"
+    ],
+    "metric": "quantity",
+    "group": "total",
+    "period": [
+      "2026-11-01",
+      "2026-12-01"
+    ],
+    "filters": {
+      "channel": "抖音",
+      "category": "个护",
+      "min_quantity": 2
+    },
+    "enum_values": [
+      [
+        "dim_store.channel",
+        "抖音"
+      ],
+      [
+        "dim_sku.category",
+        "个护"
+      ]
+    ]
+  },
+  {
+    "id": "089",
+    "suite": "custom",
+    "role": "south",
+    "questions": [
+      "2026年11月京东渠道华南直营店的家居类目实付成交额"
+    ],
+    "metric": "sales",
+    "group": "total",
+    "period": [
+      "2026-11-01",
+      "2026-12-01"
+    ],
+    "filters": {
+      "channel": "京东",
+      "store": "华南直营店",
+      "category": "家居"
+    },
+    "enum_values": [
+      [
+        "dim_store.channel",
+        "京东"
+      ],
+      [
+        "dim_store.store_name",
+        "华南直营店"
+      ],
+      [
+        "dim_sku.category",
+        "家居"
+      ]
+    ]
+  },
+  {
+    "id": "090",
+    "suite": "custom",
+    "role": "hq",
+    "questions": [
+      "2026-11-05 到 2026-11-12，抖音运动类目里仅统计实付至少150元的订单行，按日汇总实付成交额"
+    ],
+    "metric": "sales",
+    "group": "day",
+    "period": [
+      "2026-11-05",
+      "2026-11-13"
+    ],
+    "filters": {
+      "channel": "抖音",
+      "category": "运动",
+      "min_paid_amount": 150
+    },
+    "enum_values": [
+      [
+        "dim_store.channel",
+        "抖音"
+      ],
+      [
+        "dim_sku.category",
+        "运动"
+      ]
+    ]
+  },
+  {
+    "id": "091",
+    "suite": "custom",
+    "role": "hq",
+    "questions": [
+      "2026年11月天猫渠道家居类目按店铺列实付成交额第一名"
+    ],
+    "metric": "sales",
+    "group": "store",
+    "period": [
+      "2026-11-01",
+      "2026-12-01"
+    ],
+    "filters": {
+      "channel": "天猫",
+      "category": "家居"
+    },
+    "top": 1,
+    "enum_values": [
+      [
+        "dim_store.channel",
+        "天猫"
+      ],
+      [
+        "dim_sku.category",
+        "家居"
+      ]
+    ]
+  },
+  {
+    "id": "092",
+    "suite": "custom",
+    "role": "east",
+    "questions": [
+      "2026年11月江南旗舰店的家居类目支付订单数是多少，同一订单只计一次"
+    ],
+    "metric": "orders",
+    "group": "total",
+    "period": [
+      "2026-11-01",
+      "2026-12-01"
+    ],
+    "filters": {
+      "store": "江南旗舰店",
+      "category": "家居"
+    },
+    "enum_values": [
+      [
+        "dim_store.store_name",
+        "江南旗舰店"
+      ],
+      [
+        "dim_sku.category",
+        "家居"
+      ]
+    ]
+  }
+]

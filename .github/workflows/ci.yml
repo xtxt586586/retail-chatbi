@@ -1,0 +1,52 @@
+name: Verify
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+    inputs:
+      standalone:
+        description: Verify Standalone on a Linux runner with sufficient RAM
+        type: boolean
+        default: false
+jobs:
+  lite:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    env:
+      COMPOSE_FILE: docker-compose.yml:compose.eval.yml
+      E2E_URL: http://localhost:8081
+    steps:
+      - uses: actions/checkout@v4
+      - uses: pnpm/action-setup@v4
+        with:
+          version: 10.34.4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+      - run: docker compose config --quiet
+      - run: docker compose up -d --build --wait
+      - run: docker compose run --rm test pytest -q
+      - run: docker compose run --rm test python -m eval.eval --mode mock --suite all
+      - run: pnpm --dir frontend install --frozen-lockfile
+      - run: pnpm --dir frontend exec playwright install --with-deps chromium
+      - run: pnpm --dir frontend test:e2e
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: evaluation
+          path: eval/reports/
+      - run: docker compose logs --tail=70
+        if: failure()
+  standalone:
+    if: github.event_name == 'workflow_dispatch' && inputs.standalone
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    env:
+      COMPOSE_FILE: docker-compose.yml:compose.eval.yml:compose.full.yml
+      COMPOSE_PROFILES: full
+    steps:
+      - uses: actions/checkout@v4
+      - run: docker compose up -d --build --wait
+      - run: docker compose run --rm test pytest -q tests/integration
+      - run: docker compose logs --tail=70
+        if: failure()

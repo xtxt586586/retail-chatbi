@@ -1,0 +1,26 @@
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[project]
+name = "retail-chatbi"
+version = "0.1.0"
+requires-python = ">=3.12"
+dependencies = [
+  "aiomysql>=0.2,<1", "cryptography>=45,<49", "fastapi>=0.115,<1", "httpx>=0.28,<1",
+  "langgraph>=1,<2", "langgraph-checkpoint-redis>=0.3,<1",
+  "python-multipart>=0.0.22,<1", "pydantic-settings>=2,<3", "pymilvus>=2.6,<2.7", "redis>=6,<8",
+  "sqlglot>=28,<29", "uvicorn>=0.34,<1", "tzdata>=2025.1",
+]
+
+[dependency-groups]
+dev = ["pytest>=8,<10", "pytest-asyncio>=0.25,<2"]
+lite = ["milvus-lite>=2.5,<3", "setuptools<81"]
+
+[tool.hatch.build.targets.wheel]
+packages = ["backend/retail_chatbi"]
+
+[tool.pytest.ini_options]
+asyncio_mode = "auto"
+asyncio_default_fixture_loop_scope = "function"
+pythonpath = ["backend", "."]

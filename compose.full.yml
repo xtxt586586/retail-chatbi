@@ -1,0 +1,9 @@
+services:
+  api:
+    environment:
+      RETAIL_MILVUS_URI: http://milvus:19530
+    depends_on:
+      milvus: {condition: service_healthy}
+  test:
+    environment:
+      RETAIL_MILVUS_URI: http://milvus:19530

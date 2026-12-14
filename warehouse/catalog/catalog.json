@@ -1,0 +1,321 @@
+{
+  "version": "2026.12.1",
+  "field_descriptions": {
+    "tenant_id": "所属租户标识，用于数据隔离与关联。",
+    "region_id": "店铺所属经营大区标识。",
+    "region_name": "经营大区的中文名称。",
+    "store_id": "店铺标识，在租户和大区内关联。",
+    "store_name": "消费者可见的渠道店铺名称。",
+    "channel": "承接交易的销售渠道，如天猫或抖音。",
+    "sku_id": "租户内商品 SKU 标识。",
+    "sku_name": "可售商品规格的名称。",
+    "category": "商品所属经营类目。",
+    "brand": "商品所属品牌。",
+    "unit_cost": "商品单位成本，受限字段。",
+    "campaign_id": "店铺投放活动标识，未归因订单行可为空。",
+    "campaign_name": "广告投放活动名称。",
+    "platform": "广告活动所在投放平台。",
+    "order_id": "已支付订单标识。",
+    "paid_date": "订单成功支付的业务日期。",
+    "status": "订单当前业务状态。",
+    "buyer_phone": "买家联系电话，受限字段。",
+    "item_id": "订单行标识，用于归属商品及关联退款。",
+    "quantity": "订单行支付件数。",
+    "paid_amount": "订单行实际支付金额（元），未扣退款。",
+    "refund_id": "退款申请标识，同一订单行可能有多笔退款。",
+    "success_date": "退款成功入账的业务日期。",
+    "refund_type": "售后类型，如退货退款或纯退款。",
+    "refund_status": "退款处理状态，成功状态参与净 GMV 计算。",
+    "refund_amount": "该笔退款申请的金额（元）。",
+    "ad_date": "广告消耗归属的日历日期。",
+    "spend": "该日活动的广告消耗金额（元）。",
+    "impressions": "该日活动的广告展示次数。",
+    "clicks": "该日活动的广告点击次数。"
+  },
+  "tables": {
+    "dim_region": {
+      "grain": "经营大区",
+      "columns": {
+        "tenant_id": "INT",
+        "region_id": "INT",
+        "region_name": "VARCHAR"
+      }
+    },
+    "dim_store": {
+      "grain": "店铺",
+      "columns": {
+        "tenant_id": "INT",
+        "region_id": "INT",
+        "store_id": "INT",
+        "store_name": "VARCHAR",
+        "channel": "VARCHAR"
+      }
+    },
+    "dim_sku": {
+      "grain": "商品 SKU，全租户共享",
+      "columns": {
+        "tenant_id": "INT",
+        "sku_id": "INT",
+        "sku_name": "VARCHAR",
+        "category": "VARCHAR",
+        "brand": "VARCHAR"
+      },
+      "sensitive": [
+        "unit_cost"
+      ]
+    },
+    "dim_campaign": {
+      "grain": "店铺投放活动",
+      "columns": {
+        "tenant_id": "INT",
+        "region_id": "INT",
+        "store_id": "INT",
+        "campaign_id": "INT",
+        "campaign_name": "VARCHAR",
+        "platform": "VARCHAR"
+      }
+    },
+    "fact_order": {
+      "grain": "已支付订单",
+      "columns": {
+        "tenant_id": "INT",
+        "region_id": "INT",
+        "store_id": "INT",
+        "order_id": "BIGINT",
+        "paid_date": "DATE",
+        "status": "VARCHAR"
+      },
+      "sensitive": [
+        "buyer_phone"
+      ]
+    },
+    "fact_order_item": {
+      "grain": "已支付订单行",
+      "columns": {
+        "tenant_id": "INT",
+        "region_id": "INT",
+        "store_id": "INT",
+        "order_id": "BIGINT",
+        "item_id": "BIGINT",
+        "paid_date": "DATE",
+        "sku_id": "INT",
+        "campaign_id": "INT",
+        "quantity": "INT",
+        "paid_amount": "DECIMAL"
+      }
+    },
+    "fact_refund": {
+      "grain": "退款申请，可能多次部分退款",
+      "columns": {
+        "tenant_id": "INT",
+        "region_id": "INT",
+        "store_id": "INT",
+        "order_id": "BIGINT",
+        "item_id": "BIGINT",
+        "refund_id": "BIGINT",
+        "success_date": "DATE",
+        "refund_type": "VARCHAR",
+        "refund_status": "VARCHAR",
+        "refund_amount": "DECIMAL"
+      }
+    },
+    "fact_ad_daily": {
+      "grain": "日期 × 店铺 × 活动",
+      "columns": {
+        "tenant_id": "INT",
+        "region_id": "INT",
+        "store_id": "INT",
+        "campaign_id": "INT",
+        "ad_date": "DATE",
+        "spend": "DECIMAL",
+        "impressions": "INT",
+        "clicks": "INT"
+      }
+    }
+  },
+  "joins": [
+    [
+      "dim_store",
+      "dim_region",
+      [
+        "tenant_id",
+        "region_id"
+      ]
+    ],
+    [
+      "dim_campaign",
+      "dim_store",
+      [
+        "tenant_id",
+        "region_id",
+        "store_id"
+      ]
+    ],
+    [
+      "fact_order",
+      "dim_store",
+      [
+        "tenant_id",
+        "region_id",
+        "store_id"
+      ]
+    ],
+    [
+      "fact_order_item",
+      "fact_order",
+      [
+        "tenant_id",
+        "region_id",
+        "store_id",
+        "order_id"
+      ]
+    ],
+    [
+      "fact_order_item",
+      "dim_sku",
+      [
+        "tenant_id",
+        "sku_id"
+      ]
+    ],
+    [
+      "fact_order_item",
+      "dim_campaign",
+      [
+        "tenant_id",
+        "region_id",
+        "store_id",
+        "campaign_id"
+      ]
+    ],
+    [
+      "fact_refund",
+      "fact_order_item",
+      [
+        "tenant_id",
+        "region_id",
+        "store_id",
+        "order_id",
+        "item_id"
+      ]
+    ],
+    [
+      "fact_ad_daily",
+      "dim_campaign",
+      [
+        "tenant_id",
+        "region_id",
+        "store_id",
+        "campaign_id"
+      ]
+    ]
+  ],
+  "metrics": {
+    "net_gmv": {
+      "label": "净 GMV",
+      "domain": "sales",
+      "definition": "区间实付订单行金额减区间成功退款金额。分别按支付日和退款成功日入账。",
+      "tables": [
+        "fact_order_item",
+        "fact_refund"
+      ]
+    },
+    "return_rate": {
+      "label": "退货订单率",
+      "domain": "after_sales",
+      "definition": "支付满 30 天的订单中，支付后 30 天内发生成功退货退款的订单占比。排除纯退款，按店铺和订单去重。",
+      "tables": [
+        "fact_order",
+        "fact_refund"
+      ]
+    },
+    "roas": {
+      "label": "投放 ROAS",
+      "domain": "marketing",
+      "definition": "按支付日归因到活动的实付金额除按投放日记账的花费。两侧分别聚合到日期、店铺、活动。分母为零时返回空值。",
+      "tables": [
+        "fact_order_item",
+        "fact_ad_daily"
+      ]
+    },
+    "net_gmv_mom": {
+      "label": "净 GMV 环比",
+      "domain": "sales",
+      "definition": "当月净 GMV除以上个自然月净 GMV再减1。上月净 GMV 为零时返回空值。",
+      "tables": [
+        "fact_order_item",
+        "fact_refund"
+      ]
+    }
+  },
+  "enum_fields": {
+    "dim_region": [
+      "region_name"
+    ],
+    "dim_store": [
+      "store_name",
+      "channel"
+    ],
+    "dim_sku": [
+      "category",
+      "brand",
+      "sku_name"
+    ],
+    "dim_campaign": [
+      "campaign_name",
+      "platform"
+    ],
+    "fact_order": [
+      "status"
+    ],
+    "fact_refund": [
+      "refund_type",
+      "refund_status"
+    ]
+  },
+  "examples": [
+    {
+      "id": "order_lines",
+      "question": "逐日查看支付件数",
+      "domain": "sales",
+      "tables": [
+        "fact_order_item"
+      ],
+      "sql": "SELECT paid_date AS bucket, SUM(quantity) AS value FROM fact_order_item WHERE paid_date >= :start AND paid_date < :end GROUP BY paid_date ORDER BY paid_date"
+    },
+    {
+      "id": "spend",
+      "question": "广告花费按活动汇总",
+      "domain": "marketing",
+      "tables": [
+        "fact_ad_daily",
+        "dim_campaign"
+      ],
+      "sql": "SELECT c.campaign_name AS bucket, SUM(a.spend) AS value FROM fact_ad_daily AS a JOIN dim_campaign AS c ON a.tenant_id = c.tenant_id AND a.region_id = c.region_id AND a.store_id = c.store_id AND a.campaign_id = c.campaign_id WHERE a.ad_date >= :start AND a.ad_date < :end GROUP BY c.campaign_name ORDER BY value DESC"
+    },
+    {
+      "id": "orders",
+      "question": "查看各渠道成交订单量",
+      "domain": "sales",
+      "tables": [
+        "fact_order",
+        "dim_store"
+      ],
+      "sql": "SELECT s.channel AS bucket, COUNT(*) AS value FROM fact_order AS o JOIN dim_store AS s ON o.tenant_id = s.tenant_id AND o.region_id = s.region_id AND o.store_id = s.store_id WHERE o.paid_date >= :start AND o.paid_date < :end GROUP BY s.channel ORDER BY value DESC"
+    },
+    {
+      "id": "category_sales_by_channel",
+      "question": "筛选一个交易渠道，按商品类目汇总实付成交额，列出金额最高的前几个类目",
+      "domain": "sales",
+      "tables": ["fact_order_item", "fact_order", "dim_store", "dim_sku"],
+      "sql": "SELECT k.category AS bucket, SUM(i.paid_amount) AS value FROM fact_order_item AS i JOIN fact_order AS o ON i.tenant_id = o.tenant_id AND i.region_id = o.region_id AND i.store_id = o.store_id AND i.order_id = o.order_id JOIN dim_store AS s ON o.tenant_id = s.tenant_id AND o.region_id = s.region_id AND o.store_id = s.store_id JOIN dim_sku AS k ON i.tenant_id = k.tenant_id AND i.sku_id = k.sku_id WHERE i.paid_date >= :start AND i.paid_date < :end AND s.channel = '京东' GROUP BY k.category ORDER BY value DESC, bucket ASC LIMIT 3"
+    },
+    {
+      "id": "store_sales_by_category",
+      "question": "筛选一个商品类目，按店铺列出实付成交额最高的几家店",
+      "domain": "sales",
+      "tables": ["fact_order_item", "fact_order", "dim_store", "dim_sku"],
+      "sql": "SELECT s.store_name AS bucket, SUM(i.paid_amount) AS value FROM fact_order_item AS i JOIN fact_order AS o ON i.tenant_id = o.tenant_id AND i.region_id = o.region_id AND i.store_id = o.store_id AND i.order_id = o.order_id JOIN dim_store AS s ON o.tenant_id = s.tenant_id AND o.region_id = s.region_id AND o.store_id = s.store_id JOIN dim_sku AS k ON i.tenant_id = k.tenant_id AND i.sku_id = k.sku_id WHERE i.paid_date >= :start AND i.paid_date < :end AND k.category = '家居' GROUP BY s.store_name ORDER BY value DESC, bucket ASC LIMIT 3"
+    }
+  ]
+}

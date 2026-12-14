@@ -1,0 +1,35 @@
+name: retail-chatbi-eval
+x-eval: &eval
+  WAREHOUSE_ENVIRONMENT: evaluation
+  MODEL_MODE: mock
+  MYSQL_HOST: mysql
+  MYSQL_PORT: "3306"
+  MYSQL_USER: retail_reader
+  REDIS_URL: redis://redis:6379/0
+  ELASTIC_URL: http://elasticsearch:9200
+  PUBLIC_ORIGIN: http://localhost:8081,http://127.0.0.1:8081
+  SEED_DATE: "2026-12-13"
+  SEED_NUMBER: "4637"
+
+services:
+  bootstrap:
+    environment: *eval
+  api:
+    environment:
+      <<: *eval
+      FORWARDED_ALLOW_IPS: 10.214.243.6
+  test:
+    environment:
+      <<: *eval
+      MYSQL_WRITER_PASSWORD: ""
+  web:
+    ports: !override ["127.0.0.1:8081:8080"]
+    networks:
+      ingress:
+        ipv4_address: 10.214.243.6
+
+networks:
+  ingress:
+    ipam:
+      config: !override
+        - subnet: 10.214.243.0/29

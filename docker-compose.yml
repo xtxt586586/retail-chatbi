@@ -1,0 +1,162 @@
+name: retail-chatbi
+x-python: &python
+  build:
+    context: .
+    dockerfile: infra/backend.Dockerfile
+  image: retail-chatbi-python:local
+  env_file:
+    - path: .env
+      required: false
+  environment:
+    RETAIL_MILVUS_URI: ${RETAIL_MILVUS_URI:-/vectors/retail.db}
+  volumes:
+    - vector-lite:/vectors
+
+services:
+  mysql:
+    image: mysql:8.4.8
+    environment:
+      MYSQL_ROOT_PASSWORD: ${MYSQL_ROOT_PASSWORD:-local-admin-change-me}
+      MYSQL_ROOT_HOST: "%"
+    command: --innodb-buffer-pool-size=512M --max-connections=45
+    mem_limit: 1280m
+    volumes: [mysql-data:/var/lib/mysql]
+    healthcheck:
+      test: [CMD-SHELL, 'mysql -uroot -p"$$MYSQL_ROOT_PASSWORD" -e "SELECT 1" -h 127.0.0.1']
+      interval: 5s
+      timeout: 4s
+      retries: 30
+  redis:
+    image: redis:8.4.0-alpine
+    command: [redis-server, --appendonly, "yes", --maxmemory, 256mb, --maxmemory-policy, noeviction]
+    mem_limit: 512m
+    volumes: [redis-data:/data]
+    healthcheck:
+      test: [CMD-SHELL, "redis-cli ping | grep -q PONG && redis-cli JSON.GET healthcheck >/dev/null && redis-cli FT._LIST >/dev/null"]
+      interval: 5s
+      timeout: 4s
+      retries: 20
+  elasticsearch:
+    build: ./infra/elasticsearch
+    environment:
+      discovery.type: single-node
+      xpack.security.enabled: "false"
+      ES_JAVA_OPTS: -Xms512m -Xmx512m
+    mem_limit: 1536m
+    volumes: [es-data:/usr/share/elasticsearch/data]
+    healthcheck:
+      test: [CMD-SHELL, 'curl -fsS "http://localhost:9200/_cluster/health?wait_for_status=yellow&timeout=3s"']
+      interval: 8s
+      timeout: 5s
+      retries: 30
+  bootstrap:
+    <<: *python
+    command: [python, -m, scripts.bootstrap]
+    depends_on:
+      mysql: {condition: service_healthy}
+  api:
+    <<: *python
+    extra_hosts: ["host.docker.internal:host-gateway"]
+    environment:
+      RETAIL_MILVUS_URI: ${RETAIL_MILVUS_URI:-/vectors/retail.db}
+      MYSQL_ROOT_PASSWORD: ""
+      FORWARDED_ALLOW_IPS: ${INGRESS_PROXY_IP:-10.214.242.6}
+    networks:
+      default:
+      ingress:
+        aliases: [api-ingress]
+    mem_limit: 768m
+    depends_on:
+      bootstrap: {condition: service_completed_successfully}
+      redis: {condition: service_healthy}
+      elasticsearch: {condition: service_healthy}
+    healthcheck:
+      test: [CMD, python, -c, "import urllib.request; urllib.request.urlopen('http://localhost:8000/api/v1/health',timeout=5)"]
+      interval: 8s
+      timeout: 7s
+      retries: 24
+  web:
+    build:
+      context: .
+      dockerfile: infra/web.Dockerfile
+    image: retail-chatbi-web:local
+    networks:
+      default:
+      ingress:
+        ipv4_address: ${INGRESS_PROXY_IP:-10.214.242.6}
+    ports: ["127.0.0.1:${WEB_PORT:-8080}:8080"]
+    depends_on:
+      api: {condition: service_healthy}
+  test:
+    <<: *python
+    extra_hosts: ["host.docker.internal:host-gateway"]
+    profiles: [tools]
+    volumes:
+      - vector-test:/vectors
+      - ./eval/reports:/app/eval/reports
+    environment:
+      RETAIL_MILVUS_URI: ${RETAIL_MILVUS_URI:-/vectors/retail.db}
+      API_URL: http://web:8080
+      INTEGRATION: "1"
+      MYSQL_ROOT_PASSWORD: ""
+    command: [pytest, -q]
+  etcd:
+    image: quay.io/coreos/etcd:v3.5.18
+    profiles: [full]
+    command: [etcd, --advertise-client-urls=http://etcd:2379, --listen-client-urls=http://0.0.0.0:2379, --data-dir=/etcd]
+    mem_limit: 256m
+    volumes: [etcd-data:/etcd]
+    healthcheck:
+      test: [CMD, etcdctl, endpoint, health]
+      interval: 8s
+      timeout: 5s
+      retries: 20
+  minio:
+    image: minio/minio:RELEASE.2024-12-18T13-15-44Z
+    profiles: [full]
+    environment:
+      MINIO_ROOT_USER: minioadmin
+      MINIO_ROOT_PASSWORD: minioadmin
+    command: [server, /minio_data]
+    mem_limit: 512m
+    volumes: [minio-data:/minio_data]
+    healthcheck:
+      test: [CMD, curl, -f, http://localhost:9000/minio/health/live]
+      interval: 8s
+      timeout: 5s
+      retries: 20
+  milvus:
+    image: milvusdb/milvus:v2.6.17
+    profiles: [full]
+    command: [milvus, run, standalone]
+    environment:
+      ETCD_ENDPOINTS: etcd:2379
+      MINIO_ADDRESS: minio:9000
+      MQ_TYPE: woodpecker
+    mem_limit: 8g
+    volumes: [milvus-data:/var/lib/milvus]
+    depends_on:
+      etcd: {condition: service_healthy}
+      minio: {condition: service_healthy}
+    healthcheck:
+      test: [CMD, curl, -f, http://localhost:9091/healthz]
+      interval: 10s
+      timeout: 5s
+      retries: 36
+
+networks:
+  ingress:
+    internal: true
+    ipam:
+      config:
+        - subnet: ${INGRESS_SUBNET:-10.214.242.0/29}
+
+volumes:
+  mysql-data:
+  redis-data:
+  es-data:
+  vector-lite:
+  vector-test:
+  etcd-data:
+  minio-data:
+  milvus-data:

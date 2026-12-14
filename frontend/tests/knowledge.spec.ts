@@ -7,6 +7,34 @@ for (const outcome of ['ready', 'failed'] as const) {
     const failure = '向量索引验证失败'
     let status: 'queued' | 'ready' | 'failed' | undefined
     let active = false
+    const dashboardPeriod = {start: '2026-11-01', end: '2026-12-01'}
+    await page.route('**/api/v1/auth/login', route => route.fulfill({json: {
+      user: 'hq',
+      region_ids: [],
+      can_ingest: true,
+      permissions: ['knowledge:publish'],
+      scope: '总部 · 全部大区',
+    }}))
+    await page.route('**/api/v1/threads', route => route.fulfill({json: {threads: []}}))
+    await page.route('**/api/v1/dashboard', route => route.fulfill({json: {
+      observed_data_before: '2026-12-14',
+      complete_data_before: '2026-12-01',
+      period: dashboardPeriod,
+      trend_period: dashboardPeriod,
+      metrics: [],
+      trend: [],
+      channels: [],
+    }}))
+    await page.route('**/api/v1/catalog', route => route.fulfill({json: {
+      version: 'test_version',
+      tables: [],
+      joins: [],
+      metrics: [],
+      indexes: {
+        milvus: {version: 'test_version', collection: 'test_collection'},
+        elasticsearch: {document_count: 0, field_count: 0, analyzer: 'IK'},
+      },
+    }}))
     await page.route('**' + root, route => route.fulfill({json: {
       active_version: active ? releaseId : 'previous_release',
       previous_version: null,
